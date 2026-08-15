@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * Design tokens. Values are space-separated RGB channels so Tailwind can
+   * apply opacity modifiers (e.g. bg-surface/60) via <alpha-value>.
+   * Dark is the default theme; .light on <html> flips the whole system.
+   */
+  :root {
+    --canvas: 13 13 13;
+    --surface: 26 26 25;
+    --elevated: 34 34 33;
+    --hairline: 255 255 255;
+    --ink: 255 255 255;
+    --ink-muted: 195 194 183;
+    --ink-faint: 137 135 129;
+    --accent: 57 135 229;
+    --accent-soft: 57 135 229;
+    --positive: 12 163 12;
+    --hairline-alpha: 0.1;
+    color-scheme: dark;
+  }
+
+  html.light {
+    --canvas: 249 249 247;
+    --surface: 252 252 251;
+    --elevated: 242 241 236;
+    --hairline: 11 11 11;
+    --ink: 11 11 11;
+    --ink-muted: 82 81 78;
+    --ink-faint: 137 135 129;
+    --accent: 42 120 214;
+    --accent-soft: 42 120 214;
+    --positive: 0 99 0;
+    --hairline-alpha: 0.12;
+    color-scheme: light;
+  }
+
+  * {
+    border-color: rgb(var(--hairline) / var(--hairline-alpha));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: rgb(var(--canvas));
+    color: rgb(var(--ink));
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* A bento tile: the repeated surface treatment across the whole page. */
+  .tile {
+    @apply relative overflow-hidden rounded-card border bg-surface;
+  }
+
+  .tile-pad {
+    @apply p-6 sm:p-7;
+  }
+
+  .tile-label {
+    @apply font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink-faint;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border bg-elevated px-3 py-1 text-xs text-ink-muted transition-colors duration-200;
+  }
+
+  .chip-interactive {
+    @apply hover:border-accent hover:text-accent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold
+           transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/25;
+  }
+
+  .btn-ghost {
+    @apply btn border bg-transparent text-ink hover:-translate-y-0.5 hover:border-accent hover:text-accent;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl font-bold tracking-tight sm:text-4xl;
+  }
+}
+
+@layer utilities {
+  /* Faint blueprint grid used behind the hero. */
+  .bg-blueprint {
+    background-image: linear-gradient(
+        to right,
+        rgb(var(--hairline) / 0.06) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgb(var(--hairline) / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-ink bg-clip-text text-transparent;
+  }
+}
