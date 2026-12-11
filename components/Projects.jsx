@@ -4,15 +4,23 @@ import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 import { projects } from '@/data/projects';
 
-function ProjectCard({ project, priority }) {
+function ProjectCard({ project, priority, wide }) {
   return (
     <article className="tile group flex h-full flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-accent hover:shadow-xl hover:shadow-black/20">
-      <div className="relative aspect-[16/10] overflow-hidden border-b">
+      <div
+        className={`relative overflow-hidden border-b ${
+          wide ? 'aspect-[16/10] md:aspect-[21/8]' : 'aspect-[16/10]'
+        }`}
+      >
         <Image
           src={project.image}
           alt={project.alt}
           fill
-          sizes="(max-width: 768px) 92vw, (max-width: 1200px) 45vw, 560px"
+          sizes={
+            wide
+              ? '(max-width: 1200px) 92vw, 1152px'
+              : '(max-width: 768px) 92vw, (max-width: 1200px) 45vw, 560px'
+          }
           priority={priority}
           className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
         />
@@ -86,15 +94,24 @@ export default function Projects() {
         <SectionHeading
           eyebrow="Selected work"
           title="Featured projects"
-          description="A mix of e-commerce, booking and landing-page builds — from React apps to WordPress-driven sites."
+          description="A few builds I keep growing into real applications — typed, tested and documented."
         />
 
         <div className="grid gap-4 md:grid-cols-2">
-          {projects.map((project, i) => (
-            <Reveal key={project.id} delay={(i % 2) * 90} className="h-full">
-              <ProjectCard project={project} priority={i < 2} />
-            </Reveal>
-          ))}
+          {projects.map((project, i) => {
+            // With an odd count, the lead project spans the full row so the
+            // grid never ends on a lone card.
+            const wide = i === 0 && projects.length % 2 === 1;
+            return (
+              <Reveal
+                key={project.id}
+                delay={(i % 2) * 90}
+                className={`h-full ${wide ? 'md:col-span-2' : ''}`}
+              >
+                <ProjectCard project={project} priority={i < 2} wide={wide} />
+              </Reveal>
+            );
+          })}
         </div>
 
         <Reveal className="mt-10 text-center">

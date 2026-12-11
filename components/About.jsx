@@ -23,7 +23,7 @@ const facts = [
   {
     icon: 'star',
     label: 'Focus areas',
-    value: 'React apps, WordPress theming, SEO & performance',
+    value: 'React & Next.js apps, WordPress theming, AI-assisted development',
   },
 ];
 
@@ -59,6 +59,13 @@ export default function About() {
               Figma-to-production workflows, Git branching strategies and CRM
               integrations — and I enjoy collaborating closely with designers and
               cross-functional teams to ship on tight deadlines.
+            </p>
+            <p>
+              I use AI tools like{' '}
+              <strong className="text-ink">Claude Code</strong> as a pair
+              programmer for planning, refactors and code review — but I own the
+              decisions: every change is typed, tested and reviewed by me before
+              it ships.
             </p>
           </Reveal>
 

@@ -48,11 +48,23 @@ export const skillGroups = [
     title: 'Testing & Quality',
     icon: 'check',
     items: [
-      'Jest',
-      'Cypress',
-      'Mocha',
-      'React Testing Library',
+      'Vitest',
+      'Unit testing pure logic',
+      'TypeScript strict mode',
+      'ESLint',
       'Lighthouse audits',
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'AI-Assisted Workflow',
+    icon: 'chat',
+    items: [
+      'Claude Code',
+      'Planning before prompting',
+      'AI-assisted refactors',
+      'AI code review',
+      'Tests as the safety net',
     ],
   },
   {

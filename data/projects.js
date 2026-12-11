@@ -1,5 +1,20 @@
-// Ordered most-recent / strongest first — this is the order the grid renders in.
+// Ordered strongest first — this is the order the grid renders in.
+// Only projects that are being actively grown into real applications live here;
+// older practice builds stay on GitHub.
 export const projects = [
+  {
+    id: 'petshop',
+    title: "Pet's Shop",
+    tag: 'E-commerce',
+    description:
+      'A pet-food storefront rebuilt from a static React landing into a typed Next.js app: a 38-product catalog with URL-driven filters, sorting and pagination, statically generated product pages with reviews, and a persistent cart. Cart and filter logic are pure functions covered by 55 Vitest tests.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Vitest'],
+    image: '/projects/petshop.jpg',
+    alt: "Pet's Shop homepage with an orange hero banner featuring a beagle and pet food packs",
+    demo: 'https://glittery-lokum-f2cdd8.netlify.app/',
+    repo: 'https://github.com/kikenriq/pets-shop',
+    featured: true,
+  },
   {
     id: 'analytix',
     title: 'AnalytiX',
@@ -14,19 +29,6 @@ export const projects = [
     featured: true,
   },
   {
-    id: 'ai-seo',
-    title: 'AI SEO — SaaS Landing',
-    tag: 'SaaS Landing',
-    description:
-      'Landing page for an AI-powered SEO product, featuring an animated orbital hero, Lottie illustrations and scroll-linked motion throughout the page.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    image: '/projects/aisaas.jpg',
-    alt: 'AI SEO landing page with a glowing purple sphere behind large AI SEO lettering',
-    demo: 'https://ai-saas-landing-page-lake.vercel.app/',
-    repo: 'https://github.com/kikenriq/AI-SaaS-Landing-Page',
-    featured: true,
-  },
-  {
     id: 'carland',
     title: 'Carland Rentals',
     tag: 'Web App',
@@ -36,72 +38,7 @@ export const projects = [
     image: '/projects/carland.jpg',
     alt: 'Carland Rentals homepage showing a red car beside the headline Explore the Finest Global Offers',
     demo: 'https://carland-rouge.vercel.app/',
-    repo: null,
+    repo: 'https://github.com/kikenriq/carland',
     featured: true,
-  },
-  {
-    id: 'petshop',
-    title: "Pet's Shop",
-    tag: 'E-commerce',
-    description:
-      'A vibrant pet-food storefront with category browsing, promotional banners and a playful visual identity.',
-    stack: ['React', 'Vite', 'Tailwind CSS'],
-    image: '/projects/petshop.jpg',
-    alt: "Pet's Shop homepage with an orange hero banner featuring a beagle and pet food packs",
-    demo: 'https://glittery-lokum-f2cdd8.netlify.app/',
-    repo: 'https://github.com/kikenriq/pets-shop',
-    featured: true,
-  },
-  {
-    id: 'glowing',
-    title: 'Glowing — Skin Care',
-    tag: 'E-commerce',
-    description:
-      'A clean, editorial skincare storefront that puts product photography and storytelling front and center.',
-    stack: ['HTML5', 'CSS3', 'JavaScript'],
-    image: '/projects/glowing.jpg',
-    alt: 'Glowing skincare homepage with cosmetic products arranged on a green leaf',
-    demo: 'https://cool-manatee-adcb8d.netlify.app/',
-    repo: 'https://github.com/kikenriq/Skin-website',
-    featured: true,
-  },
-  {
-    id: 'tourly',
-    title: 'Tourly',
-    tag: 'Web App',
-    description:
-      'An immersive travel-agency site with booking calls-to-action layered over full-bleed destination photography.',
-    stack: ['React', 'Vite', 'Tailwind CSS'],
-    image: '/projects/tourly.jpg',
-    alt: 'Tourly travel agency homepage with a coastal village hero image',
-    demo: 'https://boisterous-lebkuchen-6852e7.netlify.app/',
-    repo: 'https://github.com/kikenriq/tourly-react-app',
-    featured: true,
-  },
-  {
-    id: 'futras',
-    title: 'Futras — Health & Nutrition',
-    tag: 'Landing Page',
-    description:
-      'A fitness and nutrition landing page pairing an editorial serif hero with a punchy course-enrollment call to action.',
-    stack: ['HTML5', 'CSS3'],
-    image: '/projects/futras.jpg',
-    alt: 'Futras landing page with the headline This life style for your fitness, not only diet over fresh fruit photography',
-    demo: null,
-    repo: null,
-    featured: false,
-  },
-  {
-    id: 'eduland',
-    title: 'Eduland',
-    tag: 'Web App',
-    description:
-      'A friendly online-education platform interface designed to drive course sign-ups and discovery.',
-    stack: ['React', 'CSS3'],
-    image: '/projects/eduland.jpg',
-    alt: 'Eduland online education homepage with a student illustration and yellow accents',
-    demo: null,
-    repo: null,
-    featured: false,
   },
 ];
